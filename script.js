@@ -59,3 +59,13 @@ function requestWashUpdate() {
 
 window.addEventListener("scroll", requestWashUpdate, { passive: true });
 window.addEventListener("resize", requestWashUpdate);
+// Website beim Öffnen immer ganz oben starten
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+window.addEventListener("pageshow", () => {
+  setTimeout(() => {
+    window.scrollTo(0, 0);
+  }, 100);
+});
