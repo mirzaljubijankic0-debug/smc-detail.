@@ -61,3 +61,88 @@ window.addEventListener("scroll", requestWashUpdate, { passive: true });
 window.addEventListener("resize", requestWashUpdate);
 
 updateWashAnimation();
+/* =================================
+   SMC DETAIL – DARK LUXURY LOOK
+================================= */
+
+.wash-sticky {
+  background: #080909;
+}
+
+/* Dunklere Garage */
+.wash-hall {
+  background:
+    linear-gradient(
+      rgba(0,0,0,.55),
+      rgba(0,0,0,.72)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #17120f 0px,
+      #261b15 45px,
+      #100d0b 49px,
+      #1b1410 90px
+    );
+}
+
+/* Sanfte Wabenbeleuchtung */
+.honeycomb {
+  filter: drop-shadow(0 0 5px rgba(255,255,255,.35));
+  opacity: .65;
+}
+
+/* Ferrari etwas stärker in Szene setzen */
+.car-comparison {
+  filter: brightness(.82);
+}
+
+/* Dezente Überschrift */
+.wash-title {
+  left: 6%;
+  bottom: 10%;
+}
+
+.wash-title h1 {
+  font-size: clamp(38px, 6vw, 78px);
+  letter-spacing: -2px;
+  font-weight: 500;
+  line-height: .95;
+}
+
+.wash-title h1 span {
+  -webkit-text-stroke: 1px rgba(105,220,215,.65);
+}
+
+.wash-title p {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  opacity: .65;
+}
+
+/* Dezenter Scroll-Hinweis */
+.wash-scroll {
+  opacity: .65;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.scroll-line {
+  background: rgba(105,220,215,.65);
+  width: 35px;
+}
+
+/* Weniger auffälliger Counter */
+.wash-counter {
+  opacity: .45;
+}
+
+/* Handy */
+@media (max-width: 700px) {
+  .wash-title h1 {
+    font-size: 44px;
+  }
+
+  .wash-title p {
+    font-size: 8px;
+  }
+}
