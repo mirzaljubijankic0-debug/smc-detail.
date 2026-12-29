@@ -1,257 +1,88 @@
 
-/* =====================================
-   SMC DETAIL — CINEMATIC JAVASCRIPT
-===================================== */
-
 document.addEventListener("DOMContentLoaded", () => {
 
-  const menuToggle = document.querySelector(".menu-toggle");
-  const navLinks = document.querySelector(".nav-links");
+  // FERRARI AUS TXT LADEN
+  const heroImage = document.querySelector(".hero-image");
+
+  if (heroImage) {
+    fetch("ferrari.txt")
+      .then(response => {
+        if (!response.ok) {
+          throw new Error("ferrari.txt konnte nicht geladen werden");
+        }
+        return response.text();
+      })
+      .then(imageData => {
+        const imageUrl = imageData.trim();
+
+        if (!imageUrl.startsWith("data:image/webp;base64,")) {
+          throw new Error("Das Bildformat in ferrari.txt stimmt nicht");
+        }
+
+        heroImage.style.backgroundImage = `url("${imageUrl}")`;
+        console.log("Ferrari erfolgreich geladen!");
+      })
+      .catch(error => {
+        console.error("Ferrari-Fehler:", error);
+      });
+  }
+
+  // NAVBAR
   const navbar = document.querySelector(".navbar");
 
-  // ================================
-  // FERRARI BASE64 IMAGE
-  // ================================
-
-  fetch("ferrari.txt")
-    .then(response => {
-      if (!response.ok) {
-        throw new Error("Ferrari-Datei nicht gefunden");
-      }
-      return response.text();
-    })
-    .then(imageData => {
-      const heroImage = document.querySelector(".hero-image");
-
-      if (heroImage) {
-        heroImage.style.backgroundImage =
-          `url("${imageData.trim()}")`;
-
-        console.log("Ferrari erfolgreich geladen!");
-      }
-    })
-    .catch(error => {
-      console.error("Ferrari konnte nicht geladen werden:", error);
-    });
-
-  // ================================
-  // MOBILE MENU
-  // ================================
-
-  if (menuToggle && navLinks) {
-
-    menuToggle.addEventListener("click", () => {
-      navLinks.classList.toggle("active");
-
-      menuToggle.textContent =
-        navLinks.classList.contains("active") ? "✕" : "☰";
-    });
-
-    navLinks.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
-        menuToggle.textContent = "☰";
-      });
-    });
-
-  }
-
-  // ================================
-  // NAVBAR SCROLL EFFECT
-  // ================================
-
-  function updateNavbar() {
-    if (!navbar) return;
-
-    if (window.scrollY > 50) {
-      navbar.style.background = "rgba(0,0,0,0.92)";
-    } else {
-      navbar.style.background = "rgba(0,0,0,0.25)";
-    }
-  }
-
-  window.addEventListener("scroll", updateNavbar);
-  updateNavbar();
-
-  // ================================
-  // LOADING SCREEN
-  // ================================
-
-  const loader = document.querySelector(".loader");
-
-  window.addEventListener("load", () => {
-    if (loader) {
-      setTimeout(() => {
-        loader.classList.add("finished");
-      }, 1800);
+  window.addEventListener("scroll", () => {
+    if (navbar) {
+      navbar.classList.toggle("scrolled", window.scrollY > 50);
     }
   });
 
-  // ================================
+  // MOBILE MENU
+  const menuButton = document.querySelector(".menu-toggle");
+  const navLinks = document.querySelector(".nav-links");
+
+  if (menuButton && navLinks) {
+    menuButton.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+      menuButton.classList.toggle("active");
+    });
+  }
+
   // GSAP ANIMATIONS
-  // ================================
-
   if (typeof gsap !== "undefined") {
-
-    if (typeof ScrollTrigger !== "undefined") {
-      gsap.registerPlugin(ScrollTrigger);
-    }
-
-    gsap.set(".navbar", {
+    gsap.from(".hero-content", {
       opacity: 0,
-      y: -25
+      y: 40,
+      duration: 1.2,
+      ease: "power3.out"
     });
 
-    gsap.set([
-      ".eyebrow",
-      ".hero h1",
-      ".hero-description",
-      ".hero-actions"
-    ], {
+    gsap.from(".hero-image", {
       opacity: 0,
-      y: 45
+      scale: 1.2,
+      duration: 2,
+      ease: "power2.out"
     });
 
-    const intro = gsap.timeline({
-      delay: 1.4,
-      defaults: {
-        ease: "power3.out"
+    gsap.utils.toArray("section").forEach(section => {
+      if (!section.classList.contains("hero")) {
+        gsap.from(section, {
+          scrollTrigger: {
+            trigger: section,
+            start: "top 85%"
+          },
+          opacity: 0,
+          y: 40,
+          duration: 1,
+          ease: "power2.out"
+        });
       }
     });
-
-    intro
-      .to(".navbar", {
-        opacity: 1,
-        y: 0,
-        duration: 1
-      })
-      .to(".eyebrow", {
-        opacity: 1,
-        y: 0,
-        duration: .8
-      }, "-=.4")
-      .to(".hero h1", {
-        opacity: 1,
-        y: 0,
-        duration: 1.2
-      }, "-=.3")
-      .to(".hero-description", {
-        opacity: 1,
-        y: 0,
-        duration: .9
-      }, "-=.6")
-      .to(".hero-actions", {
-        opacity: 1,
-        y: 0,
-        duration: .8
-      }, "-=.5");
-
-    // ================================
-    // SCROLL ANIMATIONS
-    // ================================
-
-    if (typeof ScrollTrigger !== "undefined") {
-
-      gsap.from(".intro h2", {
-        scrollTrigger: {
-          trigger: ".intro",
-          start: "top 80%"
-        },
-        opacity: 0,
-        y: 70,
-        duration: 1.2,
-        ease: "power3.out"
-      });
-
-      gsap.from(".intro-text", {
-        scrollTrigger: {
-          trigger: ".intro",
-          start: "top 70%"
-        },
-        opacity: 0,
-        y: 30,
-        duration: 1
-      });
-
-      gsap.from(".section-heading", {
-        scrollTrigger: {
-          trigger: ".services",
-          start: "top 80%"
-        },
-        opacity: 0,
-        y: 50,
-        duration: 1
-      });
-
-      gsap.from(".service-card", {
-        scrollTrigger: {
-          trigger: ".service-grid",
-          start: "top 85%"
-        },
-        opacity: 0,
-        y: 70,
-        duration: 1,
-        stagger: .2,
-        ease: "power3.out"
-      });
-
-      gsap.from(".about-image", {
-        scrollTrigger: {
-          trigger: ".about",
-          start: "top 80%"
-        },
-        opacity: 0,
-        x: -80,
-        duration: 1.2
-      });
-
-      gsap.from(".about-content", {
-        scrollTrigger: {
-          trigger: ".about",
-          start: "top 80%"
-        },
-        opacity: 0,
-        x: 80,
-        duration: 1.2
-      });
-
-      gsap.from(".contact h2", {
-        scrollTrigger: {
-          trigger: ".contact",
-          start: "top 80%"
-        },
-        opacity: 0,
-        y: 60,
-        duration: 1.2
-      });
-
-      gsap.from(".contact .primary-button", {
-        scrollTrigger: {
-          trigger: ".contact",
-          start: "top 75%"
-        },
-        opacity: 0,
-        y: 30,
-        duration: 1
-      });
-
-    }
-
-  } else {
-    console.warn("GSAP wurde nicht geladen.");
   }
 
-  // ================================
-  // FOOTER YEAR
-  // ================================
-
-  const footerText = document.querySelector("footer p:last-child");
-
-  if (footerText) {
-    footerText.textContent =
-      `© ${new Date().getFullYear()} SMC DETAIL. ALL RIGHTS RESERVED.`;
+  // FOOTER JAHR
+  const year = document.querySelector("#year");
+  if (year) {
+    year.textContent = new Date().getFullYear();
   }
-
-  console.log("SMC DETAIL — CINEMATIC WEBSITE READY");
 
 });
