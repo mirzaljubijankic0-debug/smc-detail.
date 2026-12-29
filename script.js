@@ -10,6 +10,31 @@ document.addEventListener("DOMContentLoaded", () => {
   const navbar = document.querySelector(".navbar");
 
   // ================================
+  // FERRARI BASE64 IMAGE
+  // ================================
+
+  fetch("ferrari.txt")
+    .then(response => {
+      if (!response.ok) {
+        throw new Error("Ferrari-Datei nicht gefunden");
+      }
+      return response.text();
+    })
+    .then(imageData => {
+      const heroImage = document.querySelector(".hero-image");
+
+      if (heroImage) {
+        heroImage.style.backgroundImage =
+          `url("${imageData.trim()}")`;
+
+        console.log("Ferrari erfolgreich geladen!");
+      }
+    })
+    .catch(error => {
+      console.error("Ferrari konnte nicht geladen werden:", error);
+    });
+
+  // ================================
   // MOBILE MENU
   // ================================
 
@@ -72,8 +97,6 @@ document.addEventListener("DOMContentLoaded", () => {
       gsap.registerPlugin(ScrollTrigger);
     }
 
-    // Initial states
-
     gsap.set(".navbar", {
       opacity: 0,
       y: -25
@@ -88,8 +111,6 @@ document.addEventListener("DOMContentLoaded", () => {
       opacity: 0,
       y: 45
     });
-
-    // Opening sequence
 
     const intro = gsap.timeline({
       delay: 1.4,
@@ -131,8 +152,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (typeof ScrollTrigger !== "undefined") {
 
-      // Intro
-
       gsap.from(".intro h2", {
         scrollTrigger: {
           trigger: ".intro",
@@ -153,8 +172,6 @@ document.addEventListener("DOMContentLoaded", () => {
         y: 30,
         duration: 1
       });
-
-      // Services
 
       gsap.from(".section-heading", {
         scrollTrigger: {
@@ -178,8 +195,6 @@ document.addEventListener("DOMContentLoaded", () => {
         ease: "power3.out"
       });
 
-      // About
-
       gsap.from(".about-image", {
         scrollTrigger: {
           trigger: ".about",
@@ -199,8 +214,6 @@ document.addEventListener("DOMContentLoaded", () => {
         x: 80,
         duration: 1.2
       });
-
-      // Contact
 
       gsap.from(".contact h2", {
         scrollTrigger: {
