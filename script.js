@@ -1,28 +1,29 @@
-// =================================
-// SMC DETAIL – SCROLL WASH ANIMATION
-// =================================
-
 const stage = document.querySelector(".wash-stage");
 const cleanCar = document.querySelector(".clean-car");
 const dirtyCar = document.querySelector(".dirty-car");
 const foamLine = document.querySelector(".foam-line");
 const scrollHint = document.querySelector(".wash-scroll");
 
-// Ferrari-Bilder laden
 async function loadFerrariImages() {
   try {
-    const dirtyResponse = await fetch("ferrari-dirty.txt");
-    const cleanResponse = await fetch("ferrari-clean.txt");
+    const [dirtyResponse, cleanResponse] = await Promise.all([
+      fetch("./ferrari-dirty.txt"),
+      fetch("./ferrari-clean.txt")
+    ]);
 
-    const dirtyImage = await dirtyResponse.text();
-    const cleanImage = await cleanResponse.text();
+    if (!dirtyResponse.ok || !cleanResponse.ok) {
+      throw new Error("Ferrari-Dateien nicht gefunden");
+    }
 
-    dirtyCar.querySelector("img").src = dirtyImage.trim();
-    cleanCar.querySelector("img").src = cleanImage.trim();
+    const dirtyImage = (await dirtyResponse.text()).trim();
+    const cleanImage = (await cleanResponse.text()).trim();
 
-    console.log("Beide Ferrari-Bilder geladen!");
+    dirtyCar.querySelector("img").src = dirtyImage;
+    cleanCar.querySelector("img").src = cleanImage;
+
+    console.log("Ferrari-Bilder geladen!");
   } catch (error) {
-    console.error("Fehler beim Laden der Ferrari-Bilder:", error);
+    console.error(error);
   }
 }
 
@@ -34,17 +35,13 @@ function updateWashAnimation() {
   if (!stage || !cleanCar || !foamLine) return;
 
   const rect = stage.getBoundingClientRect();
-  const scrollDistance = stage.offsetHeight - window.innerHeight;
+  const distance = stage.offsetHeight - window.innerHeight;
 
-  let progress = -rect.top / scrollDistance;
-  progress = Math.max(0, Math.min(1, progress));
+  const progress = Math.max(0, Math.min(1, -rect.top / distance));
 
-  cleanCar.style.clipPath =
-    `inset(0 ${100 - progress * 100}% 0 0)`;
-
+  cleanCar.style.clipPath = `inset(0 ${100 - progress * 100}% 0 0)`;
   foamLine.style.left = `${progress * 100}%`;
-  foamLine.style.opacity =
-    progress > 0.01 && progress < 0.99 ? "1" : "0";
+  foamLine.style.opacity = progress > 0.01 && progress < 0.99 ? "1" : "0";
 
   if (scrollHint) {
     scrollHint.style.opacity = progress > 0.03 ? "0" : "1";
