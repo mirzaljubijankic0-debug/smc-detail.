@@ -8,6 +8,9 @@ const dirtyCar = document.querySelector(".dirty-car");
 const foamLine = document.querySelector(".foam-line");
 const scrollHint = document.querySelector(".wash-scroll");
 
+
+/* FERRARI-BILDER LADEN */
+
 async function loadFerrariImages() {
   try {
     if (!dirtyCar || !cleanCar) return;
@@ -28,6 +31,7 @@ async function loadFerrariImages() {
     cleanCar.querySelector("img").src = cleanImage;
 
     console.log("Ferrari-Bilder geladen!");
+
   } catch (error) {
     console.error("Fehler beim Laden der Ferrari-Bilder:", error);
   }
@@ -88,24 +92,73 @@ const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 
 if (menuToggle && navLinks) {
+
   menuToggle.addEventListener("click", () => {
+
     navLinks.classList.toggle("active");
 
     menuToggle.textContent =
       navLinks.classList.contains("active") ? "✕" : "☰";
+
   });
 
   navLinks.querySelectorAll("a").forEach(link => {
+
     link.addEventListener("click", () => {
+
       navLinks.classList.remove("active");
       menuToggle.textContent = "☰";
+
     });
+
   });
+
 }
 
 
 /* =====================================
-   SMC DETAIL – PREISRECHNER
+   SMC DETAIL – KATEGORIE-SYSTEM
+===================================== */
+
+const categoryTabs = document.querySelectorAll(".category-tab");
+const categoryContents = document.querySelectorAll(".category-content");
+
+const categoryServices = {
+
+  interior: [
+    {
+      value: "interior",
+      label: "Innenraum-Tiefenreinigung"
+    }
+  ],
+
+  exterior: [
+    {
+      value: "wash",
+      label: "Lackschonende Handwäsche"
+    },
+    {
+      value: "polish",
+      label: "Glanzpolitur"
+    }
+  ],
+
+  packages: [
+    {
+      value: "combo",
+      label: "Innenraum + Handwäsche"
+    },
+    {
+      value: "complete",
+      label: "Komplettpaket"
+    }
+  ]
+
+};
+
+
+/* =====================================
+   PREISRECHNER
 ===================================== */
 
 const serviceType = document.getElementById("serviceType");
@@ -116,7 +169,11 @@ const calculatedPrice = document.getElementById("calculatedPrice");
 const selectedService = document.getElementById("selectedService");
 const calculatorNote = document.getElementById("calculatorNote");
 
+
+/* PREISE */
+
 const prices = {
+
   interior: {
     small: 99,
     medium: 119,
@@ -146,64 +203,176 @@ const prices = {
     medium: 319,
     large: 389
   }
+
 };
+
+
+/* LEISTUNGSNAMEN */
 
 const serviceNames = {
+
   interior: "Innenraum-Tiefenreinigung",
+
   wash: "Lackschonende Handwäsche",
+
   polish: "Glanzpolitur",
-  combo: "Kombi Innenraum + Handwäsche",
+
+  combo: "Innenraum + Handwäsche",
+
   complete: "Komplettpaket"
+
 };
 
+
+/* =====================================
+   PREIS BERECHNEN
+===================================== */
+
 function calculatePrice() {
+
   if (
     !serviceType ||
     !vehicleType ||
     !extraSeats ||
-    !calculatedPrice
+    !calculatedPrice ||
+    !calculatorNote
   ) return;
 
-  const selectedServiceType = serviceType.value;
-  const selectedVehicle = vehicleType.value;
+  const service = serviceType.value;
+  const vehicle = vehicleType.value;
 
-  let total = prices[selectedServiceType][selectedVehicle];
+  if (!prices[service] || prices[service][vehicle] === undefined) {
+    return;
+  }
 
-  const seats = Number(extraSeats.value);
+  let total = prices[service][vehicle];
 
-  // Sitzreinigung nur zusätzlich bei Leistungen
-  // ohne enthaltene Innenraum-Tiefenreinigung.
   const extraAllowed =
-    selectedServiceType === "wash" ||
-    selectedServiceType === "polish";
+    service === "wash" ||
+    service === "polish";
 
   if (extraAllowed) {
-    total += seats * 20;
+
     extraSeats.disabled = false;
 
+    const seats = Number(extraSeats.value);
+
+    total += seats * 20;
+
     calculatorNote.textContent =
-      "Unverbindliche Preisorientierung. Zusätzliche Sitzreinigung: 20 € pro Sitz. Der endgültige Preis kann je nach Fahrzeugzustand und Aufwand abweichen.";
+      "Zusätzliche Sitzreinigung: 20 € pro Sitz. Unverbindliche Preisorientierung. Der endgültige Preis kann je nach Fahrzeugzustand und Aufwand abweichen.";
+
   } else {
+
+    extraSeats.value = "0";
     extraSeats.disabled = true;
 
     calculatorNote.textContent =
-      "Bei diesem Paket ist die Innenraumreinigung bereits enthalten. Zusätzliche Sitzreinigung wird deshalb nicht extra berechnet. Der endgültige Preis kann je nach Fahrzeugzustand und Aufwand abweichen.";
+      "Die Innenraumreinigung ist bei dieser Leistung bereits enthalten. Unverbindliche Preisorientierung. Der endgültige Preis kann je nach Fahrzeugzustand und Aufwand abweichen.";
+
   }
 
   calculatedPrice.textContent = `${total} €`;
 
   if (selectedService) {
-    selectedService.textContent = serviceNames[selectedServiceType];
+    selectedService.textContent = serviceNames[service];
   }
+
 }
 
-if (serviceType && vehicleType && extraSeats) {
-  serviceType.addEventListener("change", calculatePrice);
-  vehicleType.addEventListener("change", calculatePrice);
-  extraSeats.addEventListener("change", calculatePrice);
+
+/* =====================================
+   KATEGORIE WECHSELN
+===================================== */
+
+function showCategory(category) {
+
+  // Aktiven Button ändern
+
+  categoryTabs.forEach(tab => {
+
+    tab.classList.toggle(
+      "active",
+      tab.dataset.category === category
+    );
+
+  });
+
+
+  // Passenden Bereich anzeigen
+
+  categoryContents.forEach(content => {
+
+    content.classList.toggle(
+      "active",
+      content.id === category
+    );
+
+  });
+
+
+  // Preisrechner-Auswahl neu aufbauen
+
+  if (!serviceType || !categoryServices[category]) return;
+
+  serviceType.innerHTML = "";
+
+  categoryServices[category].forEach(service => {
+
+    const option = document.createElement("option");
+
+    option.value = service.value;
+    option.textContent = service.label;
+
+    serviceType.appendChild(option);
+
+  });
+
+
+  // Zusätzliche Sitzreinigung zurücksetzen
+
+  if (extraSeats) {
+    extraSeats.value = "0";
+  }
 
   calculatePrice();
+
 }
+
+
+/* KATEGORIE-BUTTONS AKTIVIEREN */
+
+categoryTabs.forEach(tab => {
+
+  tab.addEventListener("click", () => {
+
+    const category = tab.dataset.category;
+
+    showCategory(category);
+
+  });
+
+});
+
+
+/* PREISRECHNER-EINGABEN */
+
+if (serviceType) {
+  serviceType.addEventListener("change", calculatePrice);
+}
+
+if (vehicleType) {
+  vehicleType.addEventListener("change", calculatePrice);
+}
+
+if (extraSeats) {
+  extraSeats.addEventListener("change", calculatePrice);
+}
+
+
+/* MIT INNENRAUM STARTEN */
+
+showCategory("interior");
 
 
 /* =====================================
@@ -215,8 +384,14 @@ if ("scrollRestoration" in history) {
 }
 
 window.addEventListener("pageshow", () => {
+
   setTimeout(() => {
+
     window.scrollTo(0, 0);
     updateWashAnimation();
+
   }, 100);
+
 });
+
+console.log("SMC DETAIL erfolgreich geladen!");
