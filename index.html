@@ -11,7 +11,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -32,24 +32,19 @@
       <a href="#contact">KONTAKT</a>
     </div>
 
-    <a href="#contact" class="nav-button">TERMIN ANFRAGEN ↗</a>
+    <a href="#services" class="nav-button">PREIS BERECHNEN ↗</a>
 
     <button class="menu-toggle" aria-label="Menü öffnen">☰</button>
   </nav>
 
   <main>
 
-    <!-- CINEMATIC WASH INTRO -->
+    <!-- FERRARI INTRO -->
 
     <section class="wash-stage" id="home">
-
       <div class="wash-sticky">
 
-        <!-- HALLE -->
-
         <div class="wash-hall"></div>
-
-        <!-- WABENLICHTER -->
 
         <div class="honeycomb-lights">
           <div class="honeycomb light-1"></div>
@@ -60,52 +55,31 @@
           <div class="honeycomb light-6"></div>
         </div>
 
-        <!-- FERRARI BILDER -->
-
         <div class="car-comparison">
 
           <div class="car-layer dirty-car">
-            <img
-              src="ferrari-dirty.webp"
-              alt="Verschmutzter schwarzer Ferrari"
-            >
-
-            <div class="image-placeholder">
-              PLATZHALTER: FERRARI VERSCHMUTZT
-            </div>
+            <img src="ferrari-dirty.webp" alt="Verschmutzter schwarzer Ferrari">
+            <div class="image-placeholder">FERRARI VERSCHMUTZT</div>
           </div>
 
           <div class="car-layer clean-car">
-            <img
-              src="ferrari-clean.webp"
-              alt="Gereinigter schwarzer Ferrari"
-            >
-
-            <div class="image-placeholder">
-              PLATZHALTER: FERRARI SAUBER
-            </div>
+            <img src="ferrari-clean.webp" alt="Gereinigter schwarzer Ferrari">
+            <div class="image-placeholder">FERRARI SAUBER</div>
           </div>
 
         </div>
-
-        <!-- SCHAUM-ÜBERGANG -->
 
         <div class="foam-line">
           <div class="foam-glow"></div>
         </div>
-
-        <!-- HAUPTTEXT -->
 
         <div class="wash-title">
           <h1>
             BRING<br>
             <span>DRECK MIT.</span>
           </h1>
-
           <p>FAHRZEUGPFLEGE AUF EINEM NEUEN LEVEL.</p>
         </div>
-
-        <!-- SCROLL HINWEIS -->
 
         <div class="wash-scroll">
           <span>SCROLL ZUM WASCHEN</span>
@@ -128,7 +102,7 @@
 
       <h2>
         NICHT NUR SAUBER.<br>
-        <span>PERFEKTIONIERT.</span>
+        <span>PERFEKTION.</span>
       </h2>
 
       <p class="intro-text">
@@ -141,12 +115,11 @@
     </section>
 
 
-    <!-- LEISTUNGEN -->
+    <!-- LEISTUNGEN UND PREISRECHNER -->
 
     <section class="services section-padding" id="services">
 
       <div class="section-heading">
-
         <div>
           <p class="section-label">02 / UNSERE ARBEIT</p>
           <h2>UNSERE <span>LEISTUNGEN.</span></h2>
@@ -156,62 +129,137 @@
           Premium-Pflege. Professionelle Ergebnisse.
           Aufmerksamkeit für jedes Detail.
         </p>
+      </div>
+
+
+      <!-- PREISRECHNER -->
+
+      <div class="price-calculator">
+
+        <div class="calculator-heading">
+          <p class="section-label">SMC DETAIL / PREISRECHNER</p>
+          <h3>FINDE DEIN <span>PAKET.</span></h3>
+          <p>Stelle deine gewünschte Fahrzeugpflege zusammen.</p>
+        </div>
+
+        <div class="calculator-fields">
+
+          <div class="calculator-field">
+            <label for="serviceType">01 / GEWÜNSCHTE LEISTUNG</label>
+            <select id="serviceType">
+              <option value="interior">Innenraum-Tiefenreinigung</option>
+              <option value="wash">Lackschonende Handwäsche</option>
+              <option value="polish">Glanzpolitur</option>
+              <option value="combo">Kombi Innenraum + Handwäsche</option>
+              <option value="complete">Komplettpaket</option>
+            </select>
+          </div>
+
+          <div class="calculator-field">
+            <label for="vehicleType">02 / FAHRZEUGKLASSE</label>
+            <select id="vehicleType">
+              <option value="small">Kleinwagen / Kompaktklasse</option>
+              <option value="medium">Mittelklasse / Kombi</option>
+              <option value="large">SUV / Van / 7-Sitzer</option>
+            </select>
+          </div>
+
+          <div class="calculator-field">
+            <label for="extraSeats">03 / ZUSÄTZLICHE SITZREINIGUNG</label>
+            <select id="extraSeats">
+              <option value="0">Keine zusätzliche Sitzreinigung</option>
+              <option value="1">1 Sitz (+20 €)</option>
+              <option value="2">2 Sitze (+40 €)</option>
+              <option value="3">3 Sitze (+60 €)</option>
+              <option value="4">4 Sitze (+80 €)</option>
+              <option value="5">5 Sitze (+100 €)</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="price-result">
+          <div>
+            <p>DEIN VORAUSSICHTLICHER PREIS</p>
+            <span id="selectedService">Innenraum-Tiefenreinigung</span>
+          </div>
+
+          <h4 id="calculatedPrice">99 €</h4>
+        </div>
+
+        <p class="calculator-note" id="calculatorNote">
+          Unverbindliche Preisorientierung. Die endgültigen Kosten
+          können je nach Fahrzeugzustand und Aufwand abweichen.
+        </p>
+
+        <a href="#contact" class="primary-button calculator-button">
+          TERMIN ANFRAGEN ↗
+        </a>
 
       </div>
 
-      <div class="service-grid">
+
+      <!-- LEISTUNGSKARTEN -->
+
+      <div class="service-details">
 
         <article class="service-card">
-
-          <div class="service-number">01</div>
-          <div class="service-icon">✦</div>
-
-          <h3>AUSSENREINIGUNG</h3>
-
+          <span class="service-number">01</span>
+          <h3>INNENRAUM-TIEFENREINIGUNG</h3>
           <p>
-            Gründliche Außenreinigung und schonende
-            Pflege aller Fahrzeugoberflächen.
+            Gründliches Saugen von Innenraum und Kofferraum,
+            Reinigung von Armaturen und Kunststoffflächen,
+            Scheibenreinigung innen sowie Nassreinigung
+            von Polstern und Teppichen nach Bedarf.
           </p>
-
-          <span class="service-arrow">↗</span>
-
+          <span class="service-price">AB 99 €</span>
         </article>
 
-
         <article class="service-card">
-
-          <div class="service-number">02</div>
-          <div class="service-icon">◈</div>
-
-          <h3>INNENRAUMPFLEGE</h3>
-
+          <span class="service-number">02</span>
+          <h3>LACKSCHONENDE HANDWÄSCHE</h3>
           <p>
-            Sorgfältige Innenraumreinigung für ein
-            sauberes, frisches und gepflegtes Ambiente.
+            Schonende Vorwäsche und Handwäsche,
+            Reinigung der Felgenoberflächen und
+            sorgfältiges Abtrocknen.
           </p>
-
-          <span class="service-arrow">↗</span>
-
+          <span class="service-price">AB 39 €</span>
         </article>
 
+        <article class="service-card">
+          <span class="service-number">03</span>
+          <h3>GLANZPOLITUR</h3>
+          <p>
+            Handwäsche, Lackreinigung mit Knete,
+            Lackschichtmessung und einstufige
+            Maschinenpolitur mit Wachs oder Versiegelung.
+          </p>
+          <span class="service-price">AB 179 €</span>
+        </article>
 
         <article class="service-card">
-
-          <div class="service-number">03</div>
-          <div class="service-icon">◇</div>
-
-          <h3>LACKPFLEGE</h3>
-
+          <span class="service-number">04</span>
+          <h3>KOMBI INNEN & HANDWÄSCHE</h3>
           <p>
-            Professionelle Pflege und Aufbereitung
-            des Fahrzeuglacks für ein überzeugendes Ergebnis.
+            Innenraum-Tiefenreinigung kombiniert
+            mit einer lackschonenden Handwäsche.
+            Die Pflege für innen und außen.
           </p>
+          <span class="service-price">AB 129 €</span>
+        </article>
 
-          <span class="service-arrow">↗</span>
-
+        <article class="service-card">
+          <span class="service-number">05</span>
+          <h3>KOMPLETTPAKET</h3>
+          <p>
+            Innenraum-Tiefenreinigung und Glanzpolitur
+            außen. Für ein rundum gepflegtes Fahrzeug.
+          </p>
+          <span class="service-price">AB 259 €</span>
         </article>
 
       </div>
+
     </section>
 
 
@@ -273,20 +321,15 @@
   <!-- FOOTER -->
 
   <footer>
-
     <a href="#home" class="logo">SMC<span>DETAIL</span></a>
-
     <p>PREMIUM FAHRZEUGPFLEGE</p>
-
     <p>© 2026 SMC DETAIL. ALLE RECHTE VORBEHALTEN.</p>
-
   </footer>
 
 
   <!-- ANIMATIONEN -->
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
   <script src="script.js"></script>
