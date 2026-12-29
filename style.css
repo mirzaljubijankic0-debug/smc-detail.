@@ -1038,38 +1038,33 @@ footer p {
 }
 
 /* ==========================================
-   SMC DETAIL – FULLSCREEN FERRARI HERO
-   GROSSES AUTO ÜBER DIE GANZE BILDFLÄCHE
+   SMC DETAIL – FERRARI FULLSCREEN FIX
 ========================================== */
 
-/* Große Bildfläche */
 .wash-stage {
   height: 260vh;
-  background: #050505;
 }
 
 .wash-sticky {
-  height: 100vh;
-  min-height: 650px;
-  overflow: hidden;
   position: sticky;
   top: 0;
-  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
 }
 
-/* Ferrari-Bild über die gesamte Fläche */
+/* Gesamte Bildfläche */
 .car-comparison {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  bottom: auto;
-  left: 0;
-  transform: none;
   z-index: 3;
+  overflow: hidden;
 }
 
-/* Beide Auto-Bilder füllen den gesamten Hero */
+/* Beide Ferrari-Ebenen */
 .car-layer {
   position: absolute;
   inset: 0;
@@ -1078,20 +1073,20 @@ footer p {
   overflow: hidden;
 }
 
-/* Auto richtig groß darstellen */
+/* Ferrari-Bilder */
 .car-layer img {
   position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
+  left: 50%;
+  bottom: 0;
+  width: 115%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 60%;
-  transform: scale(1.02);
-  transform-origin: center center;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translateX(-50%) scale(1.25);
+  transform-origin: center bottom;
 }
 
-/* Sauberes Bild bleibt für Waschanimation */
+/* Waschanimation */
 .dirty-car {
   z-index: 1;
 }
@@ -1101,55 +1096,18 @@ footer p {
   clip-path: inset(0 100% 0 0);
 }
 
-/* Überschrift bleibt über dem Ferrari */
+/* Überschrift */
 .wash-title {
-  position: absolute;
   z-index: 10;
-  top: 32%;
-  left: 5.2%;
-  max-width: 650px;
-  pointer-events: none;
+  top: 28%;
+  left: 5%;
 }
 
-/* Licht bleibt sichtbar */
-.honeycomb-lights {
-  z-index: 2;
-}
-
-/* Scroll-Elemente bleiben vorne */
-.foam-line,
-.wash-scroll,
-.wash-counter {
-  z-index: 10;
-}
-
-/* MOBILE */
+/* Mobile */
 @media (max-width: 700px) {
-
-  .wash-stage {
-    height: 220vh;
-  }
-
-  .wash-sticky {
-    height: 100vh;
-    min-height: 550px;
-  }
-
-  .car-comparison {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    bottom: auto;
-    left: 0;
-    transform: none;
-  }
-
   .car-layer img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 60%;
-    transform: scale(1.02);
+    width: 145%;
+    transform: translateX(-50%) scale(1.15);
   }
 
   .wash-title {
