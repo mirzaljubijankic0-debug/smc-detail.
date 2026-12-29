@@ -1036,3 +1036,124 @@ footer p {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ==========================================
+   SMC DETAIL – FULLSCREEN FERRARI HERO
+   GROSSES AUTO ÜBER DIE GANZE BILDFLÄCHE
+========================================== */
+
+/* Große Bildfläche */
+.wash-stage {
+  height: 260vh;
+  background: #050505;
+}
+
+.wash-sticky {
+  height: 100vh;
+  min-height: 650px;
+  overflow: hidden;
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+}
+
+/* Ferrari-Bild über die gesamte Fläche */
+.car-comparison {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  bottom: auto;
+  left: 0;
+  transform: none;
+  z-index: 3;
+}
+
+/* Beide Auto-Bilder füllen den gesamten Hero */
+.car-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Auto richtig groß darstellen */
+.car-layer img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+  transform: scale(1.02);
+  transform-origin: center center;
+}
+
+/* Sauberes Bild bleibt für Waschanimation */
+.dirty-car {
+  z-index: 1;
+}
+
+.clean-car {
+  z-index: 2;
+  clip-path: inset(0 100% 0 0);
+}
+
+/* Überschrift bleibt über dem Ferrari */
+.wash-title {
+  position: absolute;
+  z-index: 10;
+  top: 32%;
+  left: 5.2%;
+  max-width: 650px;
+  pointer-events: none;
+}
+
+/* Licht bleibt sichtbar */
+.honeycomb-lights {
+  z-index: 2;
+}
+
+/* Scroll-Elemente bleiben vorne */
+.foam-line,
+.wash-scroll,
+.wash-counter {
+  z-index: 10;
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+
+  .wash-stage {
+    height: 220vh;
+  }
+
+  .wash-sticky {
+    height: 100vh;
+    min-height: 550px;
+  }
+
+  .car-comparison {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    bottom: auto;
+    left: 0;
+    transform: none;
+  }
+
+  .car-layer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 60%;
+    transform: scale(1.02);
+  }
+
+  .wash-title {
+    top: 23%;
+    left: 6%;
+  }
+}
