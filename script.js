@@ -191,7 +191,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   loadFerrariImages();
-
   /* ==============================
      SCROLL-WASCHANIMATION
   ============================== */
