@@ -1036,18 +1036,11 @@ footer p {
     animation-iteration-count: 1 !important;
   }
 }
-/* ==========================================
-   SMC DETAIL – FINAL FERRARI FULLSCREEN FIX
-========================================== */
+/* =====================================
+   SMC DETAIL – ECHTES FULLSCREEN-BILD
+===================================== */
 
-.wash-stage {
-  position: relative;
-  width: 100%;
-  height: 260vh;
-  overflow: clip;
-}
-
-.wash-sticky {
+#home .wash-sticky {
   position: sticky;
   top: 0;
   width: 100%;
@@ -1056,19 +1049,18 @@ footer p {
   overflow: hidden;
 }
 
-.car-comparison {
+#home .car-comparison {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100vw;
   height: 100%;
+  left: 0;
   bottom: auto;
   transform: none;
-  z-index: 3;
   overflow: hidden;
 }
 
-.car-layer {
+#home .car-layer {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1076,49 +1068,31 @@ footer p {
   overflow: hidden;
 }
 
-.car-layer img {
+#home .car-layer img {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100vw;
+  inset: 0;
+  width: 100%;
   height: 100%;
   max-width: none;
   object-fit: cover;
   object-position: center center;
   transform: none;
-  display: block;
 }
 
-.dirty-car {
+#home .dirty-car {
   z-index: 1;
 }
 
-.clean-car {
+#home .clean-car {
   z-index: 2;
-  clip-path: inset(0 100% 0 0);
 }
 
-.wash-title {
-  position: absolute;
+#home .wash-title {
   z-index: 10;
 }
 
-.foam-line {
-  z-index: 6;
-}
-
-/* MOBILE */
-
 @media (max-width: 700px) {
-  .car-comparison {
-    width: 100vw;
-    height: 100%;
-  }
-
-  .car-layer img {
-    width: 100vw;
-    height: 100%;
-    object-fit: cover;
+  #home .car-layer img {
     object-position: center center;
   }
 }
