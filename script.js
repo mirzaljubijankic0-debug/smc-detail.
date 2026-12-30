@@ -149,11 +149,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateCalculator();
 
-  /* FERRARI BILDER LADEN */
+  /* FERRARI HINTERGRUNDBILDER LADEN */
 
   async function loadFerrariImages() {
-    const dirtyCar = document.querySelector(".dirty-car img");
-    const cleanCar = document.querySelector(".clean-car img");
+    const dirtyCar = document.querySelector(".dirty-car");
+    const cleanCar = document.querySelector(".clean-car");
 
     try {
       const [dirtyResponse, cleanResponse] = await Promise.all([
@@ -171,16 +171,16 @@ document.addEventListener("DOMContentLoaded", () => {
       const validImage = url =>
         url.startsWith("http") || url.startsWith("data:image/");
 
-      if (dirtyCar && validImage(dirtyUrl)) {
-        dirtyCar.src = dirtyUrl;
-      }
-
-      if (cleanCar && validImage(cleanUrl)) {
-        cleanCar.src = cleanUrl;
-      }
-
       if (!validImage(dirtyUrl) || !validImage(cleanUrl)) {
         throw new Error("Die Ferrari-Bilddaten haben ein ungültiges Format.");
+      }
+
+      if (dirtyCar) {
+        dirtyCar.style.backgroundImage = `url("${dirtyUrl}")`;
+      }
+
+      if (cleanCar) {
+        cleanCar.style.backgroundImage = `url("${cleanUrl}")`;
       }
 
     } catch (error) {
@@ -194,7 +194,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const washStage = document.querySelector(".wash-stage");
   const cleanCar = document.querySelector(".clean-car");
-  const foamLine = document.querySelector(".foam-line");
   const washNumber = document.querySelector(".wash-number");
 
   function updateWashAnimation() {
@@ -210,10 +209,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     cleanCar.style.clipPath =
       `inset(0 ${100 - progress * 100}% 0 0)`;
-
-    if (foamLine) {
-      foamLine.style.left = `${progress * 100}%`;
-    }
 
     if (washNumber) {
       washNumber.textContent = progress < 0.5 ? "01" : "02";
