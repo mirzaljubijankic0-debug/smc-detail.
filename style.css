@@ -828,3 +828,22 @@ footer p, footer > a:last-child {
 .clean-car img {
   filter: none;
 }
+/* FERRARI-FOTO GRÖSSER */
+.car-comparison {
+  width: min(1150px, 96%);
+  height: 440px;
+}
+
+@media (max-width: 900px) {
+  .car-comparison {
+    height: 340px;
+  }
+}
+
+@media (max-width: 650px) {
+  .car-comparison {
+    width: 100%;
+    height: 250px;
+    bottom: 20%;
+  }
+}
