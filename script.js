@@ -1,7 +1,6 @@
+
 document.addEventListener("DOMContentLoaded", () => {
-  /* ==============================
-     MOBILE NAVIGATION
-  ============================== */
+  /* MOBILE NAVIGATION */
 
   const menuToggle = document.querySelector(".menu-toggle");
   const navLinks = document.querySelector(".nav-links");
@@ -22,16 +21,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ==============================
-     PREISRECHNER
-  ============================== */
+  /* PREISRECHNER */
 
   const vehicleType = document.getElementById("vehicleType");
   const extraSeats = document.getElementById("extraSeats");
   const calculatedPrice = document.getElementById("calculatedPrice");
   const selectedService = document.getElementById("selectedService");
   const calculatorNote = document.getElementById("calculatorNote");
-  const selectionHint = document.getElementById("selectionHint");
 
   const serviceCheckboxes = document.querySelectorAll(
     'input[name="service"]'
@@ -72,28 +68,26 @@ document.addEventListener("DOMContentLoaded", () => {
   function updateCalculator() {
     if (!vehicleType || !calculatedPrice || !selectedService) return;
 
-    const vehicle = vehicleType.value;
     const selected = Array.from(serviceCheckboxes)
-      .filter(checkbox => checkbox.checked)
-      .map(checkbox => checkbox.value);
+      .filter(box => box.checked)
+      .map(box => box.value);
 
     const hasPackage = selected.includes("combo") ||
                        selected.includes("complete");
 
-    // Pakete können nicht mit anderen Leistungen kombiniert werden.
     if (hasPackage && selected.length > 1) {
       const lastSelected = selected[selected.length - 1];
 
-      serviceCheckboxes.forEach(checkbox => {
-        if (checkbox.value !== lastSelected) {
-          checkbox.checked = false;
+      serviceCheckboxes.forEach(box => {
+        if (box.value !== lastSelected) {
+          box.checked = false;
         }
       });
     }
 
     const currentSelection = Array.from(serviceCheckboxes)
-      .filter(checkbox => checkbox.checked)
-      .map(checkbox => checkbox.value);
+      .filter(box => box.checked)
+      .map(box => box.value);
 
     const hasInterior =
       currentSelection.includes("interior") ||
@@ -109,6 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     let total = 0;
+    const vehicle = vehicleType.value;
 
     currentSelection.forEach(service => {
       total += prices[vehicle][service];
@@ -129,21 +124,19 @@ document.addEventListener("DOMContentLoaded", () => {
     if (currentSelection.length === 0) {
       selectedService.textContent = "Noch keine Leistung ausgewählt";
       calculatedPrice.textContent = "0 €";
-      calculatorNote.textContent =
-        "Wähle mindestens eine Leistung aus.";
+      calculatorNote.textContent = "Wähle mindestens eine Leistung aus.";
       return;
     }
 
     selectedService.textContent = names.join(" + ");
-    calculatedPrice.textContent =
-      total.toLocaleString("de-DE") + " €";
+    calculatedPrice.textContent = total.toLocaleString("de-DE") + " €";
 
     calculatorNote.textContent =
       "Unverbindliche Preisorientierung. Der endgültige Preis kann je nach Fahrzeugzustand abweichen.";
   }
 
-  serviceCheckboxes.forEach(checkbox => {
-    checkbox.addEventListener("change", updateCalculator);
+  serviceCheckboxes.forEach(box => {
+    box.addEventListener("change", updateCalculator);
   });
 
   if (vehicleType) {
@@ -156,44 +149,48 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateCalculator();
 
-  /* ==============================
-     FERRARI BILDER LADEN
-  ============================== */
+  /* FERRARI BILDER LADEN */
 
   async function loadFerrariImages() {
     const dirtyCar = document.querySelector(".dirty-car img");
     const cleanCar = document.querySelector(".clean-car img");
 
     try {
-      const dirtyResponse = await fetch("./ferrari-dirty.txt");
-      const cleanResponse = await fetch("./ferrari-clean.txt");
+      const [dirtyResponse, cleanResponse] = await Promise.all([
+        fetch("./ferrari-dirty.txt"),
+        fetch("./ferrari-clean.txt")
+      ]);
 
       if (!dirtyResponse.ok || !cleanResponse.ok) {
         throw new Error("Ferrari-Bilder konnten nicht geladen werden.");
       }
 
-      const dirtyText = await dirtyResponse.text();
-      const cleanText = await cleanResponse.text();
+      const dirtyUrl = (await dirtyResponse.text()).trim();
+      const cleanUrl = (await cleanResponse.text()).trim();
 
-      const dirtyUrl = dirtyText.trim();
-      const cleanUrl = cleanText.trim();
+      const validImage = url =>
+        url.startsWith("http") || url.startsWith("data:image/");
 
-      if (dirtyCar && dirtyUrl.startsWith("http")) {
+      if (dirtyCar && validImage(dirtyUrl)) {
         dirtyCar.src = dirtyUrl;
       }
 
-      if (cleanCar && cleanUrl.startsWith("http")) {
+      if (cleanCar && validImage(cleanUrl)) {
         cleanCar.src = cleanUrl;
       }
+
+      if (!validImage(dirtyUrl) || !validImage(cleanUrl)) {
+        throw new Error("Die Ferrari-Bilddaten haben ein ungültiges Format.");
+      }
+
     } catch (error) {
-      console.warn("Ferrari-Bilder:", error);
+      console.error("Ferrari-Bilder:", error);
     }
   }
 
   loadFerrariImages();
-  /* ==============================
-     SCROLL-WASCHANIMATION
-  ============================== */
+
+  /* SCROLL-WASCHANIMATION */
 
   const washStage = document.querySelector(".wash-stage");
   const cleanCar = document.querySelector(".clean-car");
@@ -211,7 +208,8 @@ document.addEventListener("DOMContentLoaded", () => {
     let progress = -rect.top / scrollable;
     progress = Math.max(0, Math.min(1, progress));
 
-    cleanCar.style.clipPath = `inset(0 ${100 - progress * 100}% 0 0)`;
+    cleanCar.style.clipPath =
+      `inset(0 ${100 - progress * 100}% 0 0)`;
 
     if (foamLine) {
       foamLine.style.left = `${progress * 100}%`;
@@ -239,15 +237,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateWashAnimation();
 
-  /* ==============================
-     KONTAKT-PLATZHALTER
-  ============================== */
+  /* KONTAKT-PLATZHALTER */
 
   const contactEmail = document.querySelector(
     '.contact-box a[href^="mailto:"]'
   );
 
-  if (contactEmail && contactEmail.getAttribute("href").includes("DEINE-EMAIL")) {
+  if (
+    contactEmail &&
+    contactEmail.getAttribute("href").includes("DEINE-EMAIL")
+  ) {
     contactEmail.addEventListener("click", event => {
       event.preventDefault();
       alert("Die E-Mail-Adresse muss noch eingetragen werden.");
