@@ -848,3 +848,14 @@ footer p, footer > a:last-child {
     height: 60vh !important;
   }
 }
+/* ROTEN TRENNSTRICH ENTFERNEN */
+.foam-line {
+  display: none !important;
+}
+
+.clean-car::before,
+.clean-car::after,
+.dirty-car::before,
+.dirty-car::after {
+  display: none !important;
+}
