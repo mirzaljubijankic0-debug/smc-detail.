@@ -1,397 +1,257 @@
-/* =====================================
-   SMC DETAIL – FERRARI WASCHANIMATION
-===================================== */
+document.addEventListener("DOMContentLoaded", () => {
+  /* ==============================
+     MOBILE NAVIGATION
+  ============================== */
 
-const stage = document.querySelector(".wash-stage");
-const cleanCar = document.querySelector(".clean-car");
-const dirtyCar = document.querySelector(".dirty-car");
-const foamLine = document.querySelector(".foam-line");
-const scrollHint = document.querySelector(".wash-scroll");
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navLinks = document.querySelector(".nav-links");
 
-
-/* FERRARI-BILDER LADEN */
-
-async function loadFerrariImages() {
-  try {
-    if (!dirtyCar || !cleanCar) return;
-
-    const [dirtyResponse, cleanResponse] = await Promise.all([
-      fetch("./ferrari-dirty.txt"),
-      fetch("./ferrari-clean.txt")
-    ]);
-
-    if (!dirtyResponse.ok || !cleanResponse.ok) {
-      throw new Error("Ferrari-Dateien nicht gefunden");
-    }
-
-    const dirtyImage = (await dirtyResponse.text()).trim();
-    const cleanImage = (await cleanResponse.text()).trim();
-
-    dirtyCar.querySelector("img").src = dirtyImage;
-    cleanCar.querySelector("img").src = cleanImage;
-
-    console.log("Ferrari-Bilder geladen!");
-
-  } catch (error) {
-    console.error("Fehler beim Laden der Ferrari-Bilder:", error);
-  }
-}
-
-loadFerrariImages();
-
-
-/* =====================================
-   SCROLL-WASCHANIMATION
-===================================== */
-
-let ticking = false;
-
-function updateWashAnimation() {
-  if (!stage || !cleanCar || !foamLine) return;
-
-  const rect = stage.getBoundingClientRect();
-  const distance = stage.offsetHeight - window.innerHeight;
-
-  const progress = distance > 0
-    ? Math.max(0, Math.min(1, -rect.top / distance))
-    : 0;
-
-  cleanCar.style.clipPath =
-    `inset(0 ${100 - progress * 100}% 0 0)`;
-
-  foamLine.style.left = `${progress * 100}%`;
-
-  foamLine.style.opacity =
-    progress > 0.01 && progress < 0.99 ? "1" : "0";
-
-  if (scrollHint) {
-    scrollHint.style.opacity = progress > 0.03 ? "0" : "1";
-  }
-
-  ticking = false;
-}
-
-function requestWashUpdate() {
-  if (!ticking) {
-    requestAnimationFrame(updateWashAnimation);
-    ticking = true;
-  }
-}
-
-window.addEventListener("scroll", requestWashUpdate, { passive: true });
-window.addEventListener("resize", requestWashUpdate);
-
-updateWashAnimation();
-
-
-/* =====================================
-   MOBILE NAVIGATION
-===================================== */
-
-const menuToggle = document.querySelector(".menu-toggle");
-const navLinks = document.querySelector(".nav-links");
-
-if (menuToggle && navLinks) {
-
-  menuToggle.addEventListener("click", () => {
-
-    navLinks.classList.toggle("active");
-
-    menuToggle.textContent =
-      navLinks.classList.contains("active") ? "✕" : "☰";
-
-  });
-
-  navLinks.querySelectorAll("a").forEach(link => {
-
-    link.addEventListener("click", () => {
-
-      navLinks.classList.remove("active");
-      menuToggle.textContent = "☰";
-
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "✕" : "☰";
     });
 
-  });
-
-}
-
-
-/* =====================================
-   SMC DETAIL – KATEGORIE-SYSTEM
-===================================== */
-
-const categoryTabs = document.querySelectorAll(".category-tab");
-const categoryContents = document.querySelectorAll(".category-content");
-
-const categoryServices = {
-
-  interior: [
-    {
-      value: "interior",
-      label: "Innenraum-Tiefenreinigung"
-    }
-  ],
-
-  exterior: [
-    {
-      value: "wash",
-      label: "Lackschonende Handwäsche"
-    },
-    {
-      value: "polish",
-      label: "Glanzpolitur"
-    }
-  ],
-
-  packages: [
-    {
-      value: "combo",
-      label: "Innenraum + Handwäsche"
-    },
-    {
-      value: "complete",
-      label: "Komplettpaket"
-    }
-  ]
-
-};
-
-
-/* =====================================
-   PREISRECHNER
-===================================== */
-
-const serviceType = document.getElementById("serviceType");
-const vehicleType = document.getElementById("vehicleType");
-const extraSeats = document.getElementById("extraSeats");
-
-const calculatedPrice = document.getElementById("calculatedPrice");
-const selectedService = document.getElementById("selectedService");
-const calculatorNote = document.getElementById("calculatorNote");
-
-
-/* PREISE */
-
-const prices = {
-
-  interior: {
-    small: 99,
-    medium: 119,
-    large: 139
-  },
-
-  wash: {
-    small: 39,
-    medium: 49,
-    large: 59
-  },
-
-  polish: {
-    small: 179,
-    medium: 219,
-    large: 269
-  },
-
-  combo: {
-    small: 129,
-    medium: 159,
-    large: 189
-  },
-
-  complete: {
-    small: 259,
-    medium: 319,
-    large: 389
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
   }
 
-};
+  /* ==============================
+     PREISRECHNER
+  ============================== */
 
+  const vehicleType = document.getElementById("vehicleType");
+  const extraSeats = document.getElementById("extraSeats");
+  const calculatedPrice = document.getElementById("calculatedPrice");
+  const selectedService = document.getElementById("selectedService");
+  const calculatorNote = document.getElementById("calculatorNote");
+  const selectionHint = document.getElementById("selectionHint");
 
-/* LEISTUNGSNAMEN */
+  const serviceCheckboxes = document.querySelectorAll(
+    'input[name="service"]'
+  );
 
-const serviceNames = {
+  const prices = {
+    small: {
+      interior: 99,
+      wash: 39,
+      polish: 179,
+      combo: 129,
+      complete: 259
+    },
+    medium: {
+      interior: 119,
+      wash: 49,
+      polish: 219,
+      combo: 159,
+      complete: 319
+    },
+    large: {
+      interior: 139,
+      wash: 59,
+      polish: 269,
+      combo: 189,
+      complete: 389
+    }
+  };
 
-  interior: "Innenraum-Tiefenreinigung",
+  const serviceNames = {
+    interior: "Innenraum-Tiefenreinigung",
+    wash: "Lackschonende Handwäsche",
+    polish: "Glanzpolitur",
+    combo: "Innenraum + Handwäsche",
+    complete: "Komplettpaket"
+  };
 
-  wash: "Lackschonende Handwäsche",
+  function updateCalculator() {
+    if (!vehicleType || !calculatedPrice || !selectedService) return;
 
-  polish: "Glanzpolitur",
+    const vehicle = vehicleType.value;
+    const selected = Array.from(serviceCheckboxes)
+      .filter(checkbox => checkbox.checked)
+      .map(checkbox => checkbox.value);
 
-  combo: "Innenraum + Handwäsche",
+    const hasPackage = selected.includes("combo") ||
+                       selected.includes("complete");
 
-  complete: "Komplettpaket"
+    // Pakete können nicht mit anderen Leistungen kombiniert werden.
+    if (hasPackage && selected.length > 1) {
+      const lastSelected = selected[selected.length - 1];
 
-};
+      serviceCheckboxes.forEach(checkbox => {
+        if (checkbox.value !== lastSelected) {
+          checkbox.checked = false;
+        }
+      });
+    }
 
+    const currentSelection = Array.from(serviceCheckboxes)
+      .filter(checkbox => checkbox.checked)
+      .map(checkbox => checkbox.value);
 
-/* =====================================
-   PREIS BERECHNEN
-===================================== */
+    const hasInterior =
+      currentSelection.includes("interior") ||
+      currentSelection.includes("combo") ||
+      currentSelection.includes("complete");
 
-function calculatePrice() {
+    if (extraSeats) {
+      extraSeats.disabled = !hasInterior;
 
-  if (
-    !serviceType ||
-    !vehicleType ||
-    !extraSeats ||
-    !calculatedPrice ||
-    !calculatorNote
-  ) return;
+      if (!hasInterior) {
+        extraSeats.value = "0";
+      }
+    }
 
-  const service = serviceType.value;
-  const vehicle = vehicleType.value;
+    let total = 0;
 
-  if (!prices[service] || prices[service][vehicle] === undefined) {
-    return;
-  }
+    currentSelection.forEach(service => {
+      total += prices[vehicle][service];
+    });
 
-  let total = prices[service][vehicle];
+    const seatCount = hasInterior && extraSeats
+      ? Number(extraSeats.value)
+      : 0;
 
-  const extraAllowed =
-    service === "wash" ||
-    service === "polish";
+    total += seatCount * 20;
 
-  if (extraAllowed) {
+    const names = currentSelection.map(service => serviceNames[service]);
 
-    extraSeats.disabled = false;
+    if (seatCount > 0) {
+      names.push(`${seatCount} zusätzliche Sitzreinigung(en)`);
+    }
 
-    const seats = Number(extraSeats.value);
+    if (currentSelection.length === 0) {
+      selectedService.textContent = "Noch keine Leistung ausgewählt";
+      calculatedPrice.textContent = "0 €";
+      calculatorNote.textContent =
+        "Wähle mindestens eine Leistung aus.";
+      return;
+    }
 
-    total += seats * 20;
+    selectedService.textContent = names.join(" + ");
+    calculatedPrice.textContent =
+      total.toLocaleString("de-DE") + " €";
 
     calculatorNote.textContent =
-      "Zusätzliche Sitzreinigung: 20 € pro Sitz. Unverbindliche Preisorientierung. Der endgültige Preis kann je nach Fahrzeugzustand und Aufwand abweichen.";
-
-  } else {
-
-    extraSeats.value = "0";
-    extraSeats.disabled = true;
-
-    calculatorNote.textContent =
-      "Die Innenraumreinigung ist bei dieser Leistung bereits enthalten. Unverbindliche Preisorientierung. Der endgültige Preis kann je nach Fahrzeugzustand und Aufwand abweichen.";
-
+      "Unverbindliche Preisorientierung. Der endgültige Preis kann je nach Fahrzeugzustand abweichen.";
   }
 
-  calculatedPrice.textContent = `${total} €`;
+  serviceCheckboxes.forEach(checkbox => {
+    checkbox.addEventListener("change", updateCalculator);
+  });
 
-  if (selectedService) {
-    selectedService.textContent = serviceNames[service];
+  if (vehicleType) {
+    vehicleType.addEventListener("change", updateCalculator);
   }
-
-}
-
-
-/* =====================================
-   KATEGORIE WECHSELN
-===================================== */
-
-function showCategory(category) {
-
-  // Aktiven Button ändern
-
-  categoryTabs.forEach(tab => {
-
-    tab.classList.toggle(
-      "active",
-      tab.dataset.category === category
-    );
-
-  });
-
-
-  // Passenden Bereich anzeigen
-
-  categoryContents.forEach(content => {
-
-    content.classList.toggle(
-      "active",
-      content.id === category
-    );
-
-  });
-
-
-  // Preisrechner-Auswahl neu aufbauen
-
-  if (!serviceType || !categoryServices[category]) return;
-
-  serviceType.innerHTML = "";
-
-  categoryServices[category].forEach(service => {
-
-    const option = document.createElement("option");
-
-    option.value = service.value;
-    option.textContent = service.label;
-
-    serviceType.appendChild(option);
-
-  });
-
-
-  // Zusätzliche Sitzreinigung zurücksetzen
 
   if (extraSeats) {
-    extraSeats.value = "0";
+    extraSeats.addEventListener("change", updateCalculator);
   }
 
-  calculatePrice();
+  updateCalculator();
 
-}
+  /* ==============================
+     FERRARI BILDER LADEN
+  ============================== */
 
+  async function loadFerrariImages() {
+    const dirtyCar = document.querySelector(".dirty-car img");
+    const cleanCar = document.querySelector(".clean-car img");
 
-/* KATEGORIE-BUTTONS AKTIVIEREN */
+    try {
+      const dirtyResponse = await fetch("./ferrari-dirty.txt");
+      const cleanResponse = await fetch("./ferrari-clean.txt");
 
-categoryTabs.forEach(tab => {
+      if (!dirtyResponse.ok || !cleanResponse.ok) {
+        throw new Error("Ferrari-Bilder konnten nicht geladen werden.");
+      }
 
-  tab.addEventListener("click", () => {
+      const dirtyText = await dirtyResponse.text();
+      const cleanText = await cleanResponse.text();
 
-    const category = tab.dataset.category;
+      const dirtyUrl = dirtyText.trim();
+      const cleanUrl = cleanText.trim();
 
-    showCategory(category);
+      if (dirtyCar && dirtyUrl.startsWith("http")) {
+        dirtyCar.src = dirtyUrl;
+      }
 
-  });
+      if (cleanCar && cleanUrl.startsWith("http")) {
+        cleanCar.src = cleanUrl;
+      }
+    } catch (error) {
+      console.warn("Ferrari-Bilder:", error);
+    }
+  }
 
+  loadFerrariImages();
+
+  /* ==============================
+     SCROLL-WASCHANIMATION
+  ============================== */
+
+  const washStage = document.querySelector(".wash-stage");
+  const cleanCar = document.querySelector(".clean-car");
+  const foamLine = document.querySelector(".foam-line");
+  const washNumber = document.querySelector(".wash-number");
+
+  function updateWashAnimation() {
+    if (!washStage || !cleanCar) return;
+
+    const rect = washStage.getBoundingClientRect();
+    const scrollable = washStage.offsetHeight - window.innerHeight;
+
+    if (scrollable <= 0) return;
+
+    let progress = -rect.top / scrollable;
+    progress = Math.max(0, Math.min(1, progress));
+
+    cleanCar.style.clipPath = `inset(0 ${100 - progress * 100}% 0 0)`;
+
+    if (foamLine) {
+      foamLine.style.left = `${progress * 100}%`;
+    }
+
+    if (washNumber) {
+      washNumber.textContent = progress < 0.5 ? "01" : "02";
+    }
+  }
+
+  let scrollScheduled = false;
+
+  window.addEventListener("scroll", () => {
+    if (scrollScheduled) return;
+
+    scrollScheduled = true;
+
+    requestAnimationFrame(() => {
+      updateWashAnimation();
+      scrollScheduled = false;
+    });
+  }, { passive: true });
+
+  window.addEventListener("resize", updateWashAnimation);
+
+  updateWashAnimation();
+
+  /* ==============================
+     KONTAKT-PLATZHALTER
+  ============================== */
+
+  const contactEmail = document.querySelector(
+    '.contact-box a[href^="mailto:"]'
+  );
+
+  if (contactEmail && contactEmail.getAttribute("href").includes("DEINE-EMAIL")) {
+    contactEmail.addEventListener("click", event => {
+      event.preventDefault();
+      alert("Die E-Mail-Adresse muss noch eingetragen werden.");
+    });
+  }
 });
-
-
-/* PREISRECHNER-EINGABEN */
-
-if (serviceType) {
-  serviceType.addEventListener("change", calculatePrice);
-}
-
-if (vehicleType) {
-  vehicleType.addEventListener("change", calculatePrice);
-}
-
-if (extraSeats) {
-  extraSeats.addEventListener("change", calculatePrice);
-}
-
-
-/* MIT INNENRAUM STARTEN */
-
-showCategory("interior");
-
-
-/* =====================================
-   WEBSITE BEIM ÖFFNEN OBEN STARTEN
-===================================== */
-
-if ("scrollRestoration" in history) {
-  history.scrollRestoration = "manual";
-}
-
-window.addEventListener("pageshow", () => {
-
-  setTimeout(() => {
-
-    window.scrollTo(0, 0);
-    updateWashAnimation();
-
-  }, 100);
-
-});
-
-console.log("SMC DETAIL erfolgreich geladen!");
