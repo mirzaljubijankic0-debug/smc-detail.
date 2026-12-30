@@ -1036,13 +1036,15 @@ footer p {
     animation-iteration-count: 1 !important;
   }
 }
-
 /* ==========================================
-   SMC DETAIL – FERRARI FULLSCREEN FIX
+   SMC DETAIL – FINAL FERRARI FULLSCREEN FIX
 ========================================== */
 
 .wash-stage {
+  position: relative;
+  width: 100%;
   height: 260vh;
+  overflow: clip;
 }
 
 .wash-sticky {
@@ -1050,21 +1052,22 @@ footer p {
   top: 0;
   width: 100%;
   height: 100vh;
-  min-height: 600px;
+  min-height: 0;
   overflow: hidden;
 }
 
-/* Gesamte Bildfläche */
 .car-comparison {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  top: 0;
+  left: 0;
+  width: 100vw;
   height: 100%;
+  bottom: auto;
+  transform: none;
   z-index: 3;
   overflow: hidden;
 }
 
-/* Beide Ferrari-Ebenen */
 .car-layer {
   position: absolute;
   inset: 0;
@@ -1073,20 +1076,19 @@ footer p {
   overflow: hidden;
 }
 
-/* Ferrari-Bilder */
 .car-layer img {
   position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 115%;
+  top: 0;
+  left: 0;
+  width: 100vw;
   height: 100%;
-  object-fit: contain;
-  object-position: center bottom;
-  transform: translateX(-50%) scale(1.25);
-  transform-origin: center bottom;
+  max-width: none;
+  object-fit: cover;
+  object-position: center center;
+  transform: none;
+  display: block;
 }
 
-/* Waschanimation */
 .dirty-car {
   z-index: 1;
 }
@@ -1096,48 +1098,27 @@ footer p {
   clip-path: inset(0 100% 0 0);
 }
 
-/* Überschrift */
 .wash-title {
+  position: absolute;
   z-index: 10;
-  top: 28%;
-  left: 5%;
 }
 
-/* Mobile */
+.foam-line {
+  z-index: 6;
+}
+
+/* MOBILE */
+
 @media (max-width: 700px) {
+  .car-comparison {
+    width: 100vw;
+    height: 100%;
+  }
+
   .car-layer img {
-    width: 145%;
-    transform: translateX(-50%) scale(1.15);
+    width: 100vw;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
   }
-
-  .wash-title {
-    top: 23%;
-    left: 6%;
-  }
-}
-.car-comparison {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.car-layer {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.car-layer img {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  object-position: center center;
-  transform: translateX(-50%) scale(1);
 }
