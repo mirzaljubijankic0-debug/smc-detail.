@@ -821,3 +821,10 @@ footer p, footer > a:last-child {
     text-align: center;
   }
 }
+.dirty-car img {
+  filter: brightness(.55) saturate(.5) sepia(.3);
+}
+
+.clean-car img {
+  filter: none;
+}
