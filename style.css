@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap');
 
 :root {
@@ -176,8 +175,8 @@ h2 span, h1 span {
   width: 100%;
   height: 100%;
   background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center center;
+  background-size: 100% auto;
+  background-position: center 45%;
 }
 
 .dirty-car {
@@ -698,7 +697,8 @@ footer p, footer > a:last-child {
   }
 
   .car-layer {
-    background-position: 58% center;
+    background-position: center 45%;
+    background-size: auto 100%;
   }
 
   .wash-title {
