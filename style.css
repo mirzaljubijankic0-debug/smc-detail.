@@ -1,6 +1,10 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap');
 
+/* =====================================
+   SMC DETAIL – GLOBAL
+===================================== */
+
 :root {
   --red: #e50920;
   --red-dark: #a90016;
@@ -35,11 +39,14 @@ a {
   text-decoration: none;
 }
 
-button, select {
+button,
+select {
   font-family: inherit;
 }
 
-/* LOADER */
+/* =====================================
+   LOADER
+===================================== */
 
 .loader {
   position: fixed;
@@ -70,7 +77,9 @@ button, select {
   }
 }
 
-/* NAVIGATION */
+/* =====================================
+   NAVIGATION
+===================================== */
 
 .navbar {
   position: fixed;
@@ -148,37 +157,56 @@ button, select {
   cursor: pointer;
 }
 
-/* HERO / GARAGE */
+/* =====================================
+   HERO – FULLSCREEN GARAGE
+===================================== */
+
+/* Der gesamte Hero geht über die volle Breite */
 
 .wash-stage {
   position: relative;
+  width: 100%;
   height: 260vh;
+  margin: 0;
+  padding: 0;
   background: #050505;
+  overflow: clip;
 }
 
 .wash-sticky {
   position: sticky;
   top: 0;
+  left: 0;
+  width: 100%;
   height: 100vh;
   min-height: 600px;
   overflow: hidden;
   isolation: isolate;
   background:
-    radial-gradient(ellipse at 50% 75%, #292929 0%, #151515 35%, #090909 75%);
+    radial-gradient(
+      ellipse at 50% 75%,
+      #292929 0%,
+      #151515 35%,
+      #090909 75%
+    );
 }
 
-/* GARAGE WALLS AND FLOOR */
+/* =====================================
+   GARAGE WALLS AND FLOOR
+===================================== */
 
 .wash-hall {
   position: absolute;
   inset: 0;
   z-index: 0;
   background:
-    linear-gradient(180deg,
+    linear-gradient(
+      180deg,
       rgba(0,0,0,.75) 0%,
       rgba(0,0,0,.1) 28%,
       rgba(0,0,0,.15) 65%,
-      #050505 100%),
+      #050505 100%
+    ),
     repeating-linear-gradient(
       90deg,
       transparent 0,
@@ -192,11 +220,13 @@ button, select {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg,
+    linear-gradient(
+      90deg,
       rgba(0,0,0,.7),
       transparent 20%,
       transparent 80%,
-      rgba(0,0,0,.7));
+      rgba(0,0,0,.7)
+    );
 }
 
 .wash-hall::after {
@@ -217,7 +247,9 @@ button, select {
   border-top: 1px solid rgba(255,255,255,.08);
 }
 
-/* RED GARAGE LIGHTS */
+/* =====================================
+   RED GARAGE LIGHTS
+===================================== */
 
 .wash-sticky::before {
   content: "";
@@ -231,12 +263,13 @@ button, select {
   box-shadow:
     0 0 15px var(--red),
     0 0 45px rgba(229,9,32,.5);
+  pointer-events: none;
 }
 
 .wash-sticky::after {
   content: "";
   position: absolute;
-  z-index: 1;
+  z-index: 7;
   left: 0;
   bottom: 0;
   width: 100%;
@@ -249,7 +282,9 @@ button, select {
   pointer-events: none;
 }
 
-/* HONEYCOMB CEILING LIGHTS */
+/* =====================================
+   HONEYCOMB LIGHTS
+===================================== */
 
 .honeycomb-lights {
   position: absolute;
@@ -293,32 +328,57 @@ button, select {
   margin-top: 75px;
 }
 
-/* FERRARI */
+/* =====================================
+   FERRARI – FULL WIDTH FIX
+===================================== */
+
+/*
+   Wichtig:
+   Der Bildbereich nimmt jetzt immer
+   die komplette Bildschirmfläche ein.
+*/
 
 .car-comparison {
-  position: absolute;
+  position: absolute !important;
   z-index: 3;
-  left: 50%;
-  bottom: 1%;
-  transform: translateX(-50%);
-  width: min(1500px, 112%);
-  height: 78%;
+  inset: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+
+  overflow: hidden;
 }
 
 .car-layer {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
 }
 
 .car-layer img {
   position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center bottom;
+  inset: 0;
+
   display: block;
-  transform: scale(1.12);
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+
+  object-fit: cover;
+  object-position: center center;
+
+  transform: none !important;
   filter: contrast(1.08) brightness(.92);
 }
 
@@ -345,7 +405,9 @@ button, select {
   display: none;
 }
 
-/* WASH ANIMATION LINE */
+/* =====================================
+   WASH ANIMATION LINE
+===================================== */
 
 .foam-line {
   position: absolute;
@@ -373,7 +435,9 @@ button, select {
   );
 }
 
-/* HERO TEXT */
+/* =====================================
+   HERO TEXT
+===================================== */
 
 .wash-title {
   position: absolute;
@@ -427,6 +491,7 @@ button, select {
     opacity: .3;
     transform: scaleY(.7);
   }
+
   50% {
     opacity: 1;
     transform: scaleY(1);
@@ -448,7 +513,9 @@ button, select {
   color: var(--red);
 }
 
-/* GENERAL SECTIONS */
+/* =====================================
+   GENERAL SECTIONS
+===================================== */
 
 .section-padding {
   padding: 125px 10%;
@@ -460,13 +527,6 @@ button, select {
   font-weight: 900;
   letter-spacing: 2px;
   margin-bottom: 25px;
-}
-
-.intro {
-  position: relative;
-  background:
-    radial-gradient(ellipse at 50% 100%, #191919, #090909 65%);
-  text-align: center;
 }
 
 .intro h2,
@@ -486,6 +546,21 @@ button, select {
   color: var(--red);
 }
 
+/* =====================================
+   INTRO
+===================================== */
+
+.intro {
+  position: relative;
+  background:
+    radial-gradient(
+      ellipse at 50% 100%,
+      #191919,
+      #090909 65%
+    );
+  text-align: center;
+}
+
 .intro-text {
   max-width: 570px;
   margin: 35px auto 0;
@@ -494,7 +569,9 @@ button, select {
   line-height: 2;
 }
 
-/* SERVICES */
+/* =====================================
+   SERVICES
+===================================== */
 
 .services {
   background: #101010;
@@ -556,6 +633,7 @@ button, select {
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -633,7 +711,9 @@ button, select {
   letter-spacing: 1px;
 }
 
-/* PRICE CALCULATOR */
+/* =====================================
+   PRICE CALCULATOR
+===================================== */
 
 .price-calculator {
   max-width: 900px;
@@ -754,7 +834,9 @@ button, select {
   margin-top: 25px;
 }
 
-/* ABOUT */
+/* =====================================
+   ABOUT
+===================================== */
 
 .about {
   display: grid;
@@ -767,8 +849,16 @@ button, select {
 .about-image {
   min-height: 450px;
   background:
-    linear-gradient(145deg, rgba(0,0,0,.1), rgba(0,0,0,.7)),
-    radial-gradient(ellipse at center, #303030, #111 70%);
+    linear-gradient(
+      145deg,
+      rgba(0,0,0,.1),
+      rgba(0,0,0,.7)
+    ),
+    radial-gradient(
+      ellipse at center,
+      #303030,
+      #111 70%
+    );
   border: 1px solid #292929;
   position: relative;
   overflow: hidden;
@@ -802,12 +892,18 @@ button, select {
   line-height: 2;
 }
 
-/* CONTACT */
+/* =====================================
+   CONTACT
+===================================== */
 
 .contact {
   text-align: center;
   background:
-    radial-gradient(ellipse at center, #1b1113, #080808 70%);
+    radial-gradient(
+      ellipse at center,
+      #1b1113,
+      #080808 70%
+    );
   border-top: 1px solid #1c1c1c;
 }
 
@@ -818,7 +914,9 @@ button, select {
   line-height: 2;
 }
 
-/* FOOTER */
+/* =====================================
+   FOOTER
+===================================== */
 
 footer {
   padding: 40px 8%;
@@ -836,7 +934,9 @@ footer p {
   letter-spacing: 1.5px;
 }
 
-/* TABLET */
+/* =====================================
+   TABLET
+===================================== */
 
 @media (max-width: 900px) {
   .navbar {
@@ -859,14 +959,14 @@ footer p {
     gap: 35px;
   }
 
-  .car-comparison {
-    width: 120%;
-    height: 68%;
-    bottom: 5%;
+  .wash-title h1 {
+    font-size: clamp(55px, 8vw, 90px);
   }
 }
 
-/* MOBILE */
+/* =====================================
+   MOBILE
+===================================== */
 
 @media (max-width: 700px) {
   html {
@@ -904,6 +1004,7 @@ footer p {
   }
 
   .wash-sticky {
+    height: 100vh;
     min-height: 550px;
   }
 
@@ -925,13 +1026,13 @@ footer p {
   }
 
   .car-comparison {
-    width: 125%;
-    height: 52%;
-    bottom: 13%;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
   }
 
   .car-layer img {
-    transform: scale(1.12);
+    object-position: center center;
   }
 
   .honeycomb-lights {
@@ -1027,6 +1128,10 @@ footer p {
   }
 }
 
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1034,65 +1139,5 @@ footer p {
     scroll-behavior: auto !important;
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
-  }
-}
-/* =====================================
-   SMC DETAIL – ECHTES FULLSCREEN-BILD
-===================================== */
-
-#home .wash-sticky {
-  position: sticky;
-  top: 0;
-  width: 100%;
-  height: 100vh;
-  min-height: 0;
-  overflow: hidden;
-}
-
-#home .car-comparison {
-  position: absolute;
-  inset: 0;
-  width: 100vw;
-  height: 100%;
-  left: 0;
-  bottom: auto;
-  transform: none;
-  overflow: hidden;
-}
-
-#home .car-layer {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-#home .car-layer img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  object-position: center center;
-  transform: none;
-}
-
-#home .dirty-car {
-  z-index: 1;
-}
-
-#home .clean-car {
-  z-index: 2;
-}
-
-#home .wash-title {
-  z-index: 10;
-}
-
-@media (max-width: 700px) {
-  #home .car-layer img {
-    object-position: center center;
   }
 }
